@@ -180,19 +180,24 @@ describe('simulated terminal interactions', () => {
   it('distinguishes CV-listed, draft and confidential work in both languages', () => {
     const listed = projects.find((entry) => entry.status === 'listed' && entry.repositoryVisibility !== 'confidential')!
     const draft = projects.find((entry) => entry.status === 'draft')!
-    const confidential = projects.find((entry) => entry.repositoryVisibility === 'confidential')!
+    const confidential = projects.find((entry) => entry.repositoryVisibility === 'confidential' && entry.status === 'listed')!
+    const documentedConfidential = projects.find((entry) => entry.repositoryVisibility === 'confidential' && entry.status === 'documented')!
     const { rerender } = render(<CyberTerminal locale="fr" />)
     fireEvent.click(screen.getByRole('button', { name: 'projects' }))
     const french = screen.getByRole('region', { name: 'Historique du terminal' })
     expect(within(french).getByText(`${listed.title.fr} [Mention au CV]`)).toBeTruthy()
     expect(within(french).getByText(`${draft.title.fr} [À documenter]`)).toBeTruthy()
     expect(french.textContent).toContain(`${confidential.title.fr} [Mention au CV] [Dépôt confidentiel]`)
+    expect(french.textContent).toContain(`${documentedConfidential.title.fr} [Dépôt confidentiel]`)
+    expect(french.textContent).not.toContain(`${documentedConfidential.title.fr} [Mention au CV]`)
 
     rerender(<CyberTerminal locale="en" />)
     const english = screen.getByRole('region', { name: 'Terminal history' })
     expect(within(english).getByText(`${listed.title.en} [CV-listed]`)).toBeTruthy()
     expect(within(english).getByText(`${draft.title.en} [To document]`)).toBeTruthy()
     expect(english.textContent).toContain(`${confidential.title.en} [CV-listed] [Confidential repository]`)
+    expect(english.textContent).toContain(`${documentedConfidential.title.en} [Confidential repository]`)
+    expect(english.textContent).not.toContain(`${documentedConfidential.title.en} [CV-listed]`)
     expect(english.textContent).not.toContain('[Dépôt confidentiel]')
   })
 })

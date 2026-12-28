@@ -23,6 +23,286 @@ const cvProject = (entry: Pick<Project, 'id' | 'title' | 'summary' | 'category' 
 
 export const projects: Project[] = [
   {
+    "id": "cybersentinel-ai",
+    "category": "network",
+    "kind": "academic",
+    "status": "documented",
+    "repositoryVisibility": "confidential",
+    "title": {
+      "fr": "CyberSentinel-AI — SOC augmenté par l'IA",
+      "en": "CyberSentinel-AI — AI-powered SOC"
+    },
+    "summary": {
+      "fr": "Laboratoire Red Team / Blue Team : détection de trafic malveillant par apprentissage automatique, triage SOC et réponse simulée avec validation humaine.",
+      "en": "Red Team / Blue Team lab: machine-learning network intrusion detection, SOC triage and simulated response with human approval."
+    },
+    "period": {
+      "fr": "2026–2027 · 5e année · EMSI Rabat",
+      "en": "2026–2027 · Fifth year · EMSI Rabat"
+    },
+    "role": {
+      "fr": "Responsable Blue Team en binôme : préparation des données, entraînement et évaluation des modèles, intégration SOC/SOAR, dashboard et tests.",
+      "en": "Blue Team lead within a two-person team: data preparation, model training and evaluation, SOC/SOAR integration, dashboard and testing."
+    },
+    "evidence": {
+      "fr": "Évaluation sur les traces réservées de la Red Team (900 flux).",
+      "en": "Evaluation on 900 reserved Red Team network flows."
+    },
+    "objectives": [
+      {
+        "fr": "Comparer quatre détecteurs sur UNSW-NB15 et sélectionner le modèle sur validation.",
+        "en": "Compare four detectors on UNSW-NB15 and select the model using validation data."
+      },
+      {
+        "fr": "Relier les alertes à un processus de triage, de validation et de traçabilité.",
+        "en": "Connect alerts to a traceable triage and approval workflow."
+      }
+    ],
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "PyTorch",
+      "Random Forest",
+      "Streamlit",
+      "SQLite",
+      "SOAR",
+      "UNSW-NB15"
+    ],
+    "methodology": [
+      {
+        "fr": "Prétraitement de 39 variables et séparation des données, avec contrôles des doublons et des recouvrements.",
+        "en": "Preprocess 39 features and split the data, checking for duplicates and overlaps."
+      },
+      {
+        "fr": "Comparer régression logistique, Random Forest, Isolation Forest et MLP, puis sélectionner Random Forest sur validation.",
+        "en": "Compare logistic regression, Random Forest, Isolation Forest and MLP, then select Random Forest on validation."
+      },
+      {
+        "fr": "Intégrer le contrôle des entrées, les alertes, les playbooks simulés et la validation analyste dans un dashboard SOC.",
+        "en": "Integrate input checks, alerts, simulated playbooks and analyst approval in a SOC dashboard."
+      }
+    ],
+    "results": {
+      "fr": "Random Forest : rappel de 97,33 %, précision de 76,44 % et F1 de 85,63 % sur 900 flux réservés, avec 100 % de couverture automatique. Ces résultats sont propres à ce scénario académique.",
+      "en": "Random Forest: 97.33% recall, 76.44% precision and 85.63% F1 on 900 reserved flows, with 100% automatic coverage. These results are specific to this academic scenario."
+    },
+    "limitations": [
+      {
+        "fr": "Prototype local ; les faux positifs et la généralisation doivent être évalués avant tout déploiement réel. Les réponses SOAR restent simulées.",
+        "en": "Local prototype; false positives and generalization need further evaluation before deployment. SOAR responses remain simulated."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "/assets/cybersentinel-model-comparison.png",
+        "alt": {
+          "fr": "Comparaison provisoire des quatre modèles sur les flux officiels uniques : précision, rappel, F1, FPR et FNR ; protocole distinct des 900 flux réservés.",
+          "en": "Provisional comparison of four models on unique official flows: precision, recall, F1, FPR and FNR; separate protocol from the 900 reserved flows."
+        }
+      }
+    ],
+    "github": null
+  },
+  {
+    "id": "soc-audit-360",
+    "category": "network",
+    "kind": "academic",
+    "status": "documented",
+    "title": {
+      "fr": "SOC Audit 360 — Audit SIEM avec Wazuh",
+      "en": "SOC Audit 360 — SIEM effectiveness audit with Wazuh"
+    },
+    "summary": {
+      "fr": "Audit de l'efficacité d'un SOC dans un laboratoire Wazuh : collecte, corrélation d'événements, règles de détection et vérification de la chaîne d'alerte.",
+      "en": "Assessment of SOC effectiveness in a Wazuh lab: collection, event correlation, detection rules and end-to-end alert verification."
+    },
+    "period": {
+      "fr": "2026–2027 · 5e année · EMSI Rabat",
+      "en": "2026–2027 · Fifth year · EMSI Rabat"
+    },
+    "role": {
+      "fr": "Projet académique en binôme, soutenu le 22 décembre 2026. Mise en place du laboratoire et validation de scénarios de détection.",
+      "en": "Team academic project presented on December 22, 2026. Lab setup and detection scenario validation."
+    },
+    "evidence": {
+      "fr": "Validation fonctionnelle en laboratoire Wazuh.",
+      "en": "Functional validation in a Wazuh lab."
+    },
+    "objectives": [
+      {
+        "fr": "Évaluer la visibilité et la capacité de détection du SIEM.",
+        "en": "Evaluate SIEM visibility and detection capability."
+      },
+      {
+        "fr": "Vérifier la corrélation et la disponibilité des alertes indexées.",
+        "en": "Verify event correlation and indexed alert availability."
+      }
+    ],
+    "technologies": [
+      "Wazuh",
+      "SIEM",
+      "Docker",
+      "Ubuntu",
+      "VirtualBox",
+      "OTRF",
+      "Log analysis"
+    ],
+    "methodology": [
+      {
+        "fr": "Déployer Wazuh et configurer des règles locales pour des événements Web et d'authentification simulés.",
+        "en": "Deploy Wazuh and configure local rules for simulated web and authentication events."
+      },
+      {
+        "fr": "Tester les règles, contrôler la corrélation et vérifier l'indexation des alertes.",
+        "en": "Test rules, check correlation and verify alert indexing."
+      }
+    ],
+    "results": {
+      "fr": "Chaîne de détection validée de bout en bout sur des scénarios de laboratoire, notamment injection SQL, XSS et tentatives répétées d'authentification. Soutenance effectuée le 22 décembre 2026.",
+      "en": "End-to-end detection validated on lab scenarios, including SQL injection, XSS and repeated authentication attempts. Presented on December 22, 2026."
+    },
+    "limitations": [
+      {
+        "fr": "Résultats limités au périmètre du laboratoire ; ils ne constituent pas un audit exhaustif d'un SOC en production.",
+        "en": "Results are limited to the lab scope and do not constitute an exhaustive production SOC audit."
+      }
+    ],
+    "screenshots": [],
+    "github": null
+  },
+  {
+    "id": "linuxsec-lab",
+    "category": "lab",
+    "kind": "lab",
+    "status": "documented",
+    "title": {
+      "fr": "LinuxSec-Lab — Ethical Hacking & durcissement Linux",
+      "en": "LinuxSec-Lab — Ethical Hacking & Linux hardening"
+    },
+    "summary": {
+      "fr": "Évaluation de sécurité Linux dans un laboratoire virtualisé autorisé : analyse des risques, contrôle des accès, supervision et remédiation.",
+      "en": "Linux security assessment in an authorized virtual lab: risk analysis, access control, monitoring and remediation."
+    },
+    "period": {
+      "fr": "2026–2027 · 5e année · EMSI Rabat",
+      "en": "2026–2027 · Fifth year · EMSI Rabat"
+    },
+    "role": {
+      "fr": "Projet 7 du module Ethical Hacking and Pentesting ; réalisation et documentation d'un laboratoire de sécurité Linux.",
+      "en": "Project 7 for the Ethical Hacking and Pentesting module; implementation and documentation of a Linux security lab."
+    },
+    "evidence": {
+      "fr": "Laboratoire académique et documentation technique ; recette finale à confirmer.",
+      "en": "Academic lab and technical documentation; final acceptance pending confirmation."
+    },
+    "objectives": [
+      {
+        "fr": "Évaluer les contrôles de sécurité de systèmes Linux dans un environnement isolé.",
+        "en": "Assess Linux security controls in an isolated environment."
+      },
+      {
+        "fr": "Mettre en relation constats, risques, détection et mesures correctives.",
+        "en": "Connect findings, risks, detection and remediation."
+      }
+    ],
+    "technologies": [
+      "Linux",
+      "Kali Linux",
+      "Ubuntu Server",
+      "Metasploitable 2",
+      "VirtualBox",
+      "SSH",
+      "UFW"
+    ],
+    "methodology": [
+      {
+        "fr": "Préparer des machines virtuelles isolées et documenter leur configuration de référence.",
+        "en": "Prepare isolated virtual machines and document baseline configuration."
+      },
+      {
+        "fr": "Évaluer les vulnérabilités, les accès et les permissions ; documenter les constats et les mesures de durcissement.",
+        "en": "Assess vulnerabilities, access and permissions; document findings and hardening measures."
+      }
+    ],
+    "results": {
+      "fr": "Laboratoire documenté et phases d'évaluation technique réalisées ; le bilan consolidé et la recette finale restent à confirmer.",
+      "en": "Documented lab and technical assessment phases completed; consolidated results and final acceptance remain to be confirmed."
+    },
+    "limitations": [
+      {
+        "fr": "Travaux réalisés dans un cadre académique autorisé ; aucun résultat de pentest sur une infrastructure tierce n'est revendiqué.",
+        "en": "Work carried out in an authorized academic lab; no third-party infrastructure penetration test is claimed."
+      }
+    ],
+    "screenshots": [],
+    "github": null
+  },
+  {
+    "id": "pfa-cloud-security",
+    "category": "devsecops",
+    "kind": "academic",
+    "status": "draft",
+    "title": {
+      "fr": "PFA — Sécurisation d'une infrastructure Cloud conteneurisée",
+      "en": "PFA — Containerized Cloud Infrastructure Security"
+    },
+    "summary": {
+      "fr": "Conception et sécurisation d'une infrastructure cloud conteneurisée : architecture, segmentation réseau et contrôle des accès.",
+      "en": "Design and security of a containerized cloud infrastructure: architecture, network segmentation and access control."
+    },
+    "period": {
+      "fr": "2026–2027 · 5e année · EMSI Rabat",
+      "en": "2026–2027 · Fifth year · EMSI Rabat"
+    },
+    "role": {
+      "fr": "PFA de cinquième année réalisé en binôme ; projet en cours.",
+      "en": "Fifth-year engineering project developed in a two-person team; work in progress."
+    },
+    "evidence": {
+      "fr": "Architecture et environnement de travail en cours de validation.",
+      "en": "Architecture and working environment under validation."
+    },
+    "objectives": [
+      {
+        "fr": "Concevoir une infrastructure segmentée et définir les contrôles de sécurité adaptés.",
+        "en": "Design a segmented infrastructure and define appropriate security controls."
+      },
+      {
+        "fr": "Valider les communications autorisées et les règles de filtrage.",
+        "en": "Validate permitted communications and filtering rules."
+      }
+    ],
+    "technologies": [
+      "Cloud security",
+      "Containers",
+      "Network segmentation",
+      "Firewall",
+      "ACL"
+    ],
+    "methodology": [
+      {
+        "fr": "Concevoir l'architecture et préparer les machines de l'environnement.",
+        "en": "Design the architecture and prepare the environment's machines."
+      },
+      {
+        "fr": "Configurer et valider les politiques de filtrage et de contrôle des accès.",
+        "en": "Configure and validate filtering and access-control policies."
+      }
+    ],
+    "results": {
+      "fr": "Architecture conçue et machines fonctionnelles selon l'état d'avancement communiqué ; validation finale et résultats mesurés en attente.",
+      "en": "Architecture designed and machines operational according to the reported progress; final validation and measured outcomes pending."
+    },
+    "limitations": [
+      {
+        "fr": "Projet en cours : la recette et les preuves de sécurité définitives restent à établir.",
+        "en": "Work in progress: final acceptance and security evidence remain to be established."
+      }
+    ],
+    "screenshots": [],
+    "github": null
+  },
+  {
     id: 'pfa-devsecops', category: 'devsecops', kind: 'academic', status: 'documented',
     title: { fr: 'PFA DevSecOps · Club Billard Elite', en: 'DevSecOps PFA · Club Billard Elite' },
     summary: { fr: 'Sécurisation de la chaîne de conteneurisation d’une application Django existante : code, dépendances, image Docker, registre et configuration.', en: 'Securing the containerization chain of an existing Django application: code, dependencies, Docker image, registry and configuration.' },

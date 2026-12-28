@@ -16,8 +16,8 @@ export const profile = {
   educationLabel: { fr: 'Cycle ingénieur', en: 'Engineering' },
   discipline: { fr: 'Cybersécurité & infrastructures réseaux', en: 'Cybersecurity & network infrastructure' },
   heroDescription: {
-    fr: 'Étudiant ingénieur en 5e année à l’EMSI Rabat, spécialisé en cybersécurité et infrastructures réseaux. Mes stages et mon PFA DevSecOps relient sécurité applicative, Linux et conteneurisation. Je recherche un stage PFE en 2027.',
-    en: 'Fifth-year engineering student at EMSI Rabat, specializing in cybersecurity and network infrastructure. My internships and DevSecOps project connect application security, Linux and containerization. Seeking a final-year internship in 2027.',
+    fr: 'Étudiant ingénieur en 5e année à l\'EMSI Rabat, spécialisé en cybersécurité et infrastructures réseaux. Je développe des laboratoires SOC, de détection par IA, de sécurité Linux et de durcissement Cloud. Disponible pour un PFE en 2027.',
+    en: 'Fifth-year cybersecurity and network infrastructure engineering student at EMSI Rabat. I build practical SOC, AI-based detection, Linux security and cloud hardening labs. Seeking a final-year internship in 2027.',
   },
   role: {
     fr: 'Étudiant ingénieur en cybersécurité',
@@ -28,8 +28,8 @@ export const profile = {
     en: 'Seeking a final-year internship in 2027',
   },
   bio: {
-    fr: 'Étudiant en 5e année du cycle ingénieur à l’EMSI Rabat, je me spécialise en cybersécurité et infrastructures réseaux. Mes stages chez SEPRET et DXC Technology m’ont amené à travailler sur le durcissement applicatif, le contrôle d’accès et l’administration Linux.\n\nMon PFA, réalisé en binôme, porte sur la sécurisation de la chaîne de conteneurisation d’une application Django : Docker, scans du code et des dépendances, recherche de secrets et analyse des images. Cette démarche progressive — comprendre, tester, corriger et documenter — guide ma recherche d’un PFE 2027 en cybersécurité, SOC, défense réseau ou sécurité des infrastructures.',
-    en: 'I am a fifth-year engineering student at EMSI Rabat, specializing in cybersecurity and network infrastructure. My internships at SEPRET and DXC Technology involved application hardening, access control and Linux administration.\n\nMy end-of-year engineering project (PFA), completed in a team of two, focuses on securing the containerization chain of a Django application: Docker, code and dependency scans, secret detection and image analysis. This iterative approach — understand, test, improve and document — guides my search for a 2027 final-year internship in cybersecurity, SOC, network defense or infrastructure security.',
+    fr: 'Étudiant en 5e année à l\'EMSI Rabat, mes stages chez SEPRET et DXC Technology m\'ont permis de travailler sur le durcissement applicatif, le contrôle d\'accès et Linux.\n\nEn cinquième année, je développe CyberSentinel-AI (détection et réponse SOC simulée), SOC Audit 360 (Wazuh), LinuxSec-Lab (Ethical Hacking) et un PFA de sécurité Cloud conteneurisée en cours. Mon PFA précédent portait sur le DevSecOps et le durcissement d\'une application Django. Je recherche un PFE en 2027 en cybersécurité, SOC / Blue Team, sécurité des infrastructures ou DevSecOps.',
+    en: 'As a fifth-year engineering student at EMSI Rabat, my internships at SEPRET and DXC Technology involved application hardening, access control and Linux.\n\nMy fifth-year projects include CyberSentinel-AI (detection and simulated SOC response), SOC Audit 360 (Wazuh), LinuxSec-Lab (Ethical Hacking) and ongoing containerized cloud infrastructure security work. My previous year-end project focused on DevSecOps and hardening a Django application. I am seeking a final-year internship in 2027 in cybersecurity, SOC / Blue Team, infrastructure security or DevSecOps.',
   },
   contactLead: {
     fr: 'Un PFE pour contribuer à la sécurité de vos applications et infrastructures.',
@@ -66,9 +66,9 @@ export const skillCategories: SkillCategory[] = [
       fr: 'Explorer la détection, la surveillance et la réponse aux incidents.',
       en: 'Exploring detection, monitoring, and incident response.',
     },
-    topics: ['Hardening', 'RBAC', 'Firestore rules', 'SOC / Blue Team'],
-    basis: 'cv',
-    evidence: { fr: 'CV : audit et durcissement en stage ; SOC et Blue Team restent des axes d’intérêt.', en: 'CV: security assessment and hardening during internships; SOC and Blue Team remain areas of interest.' },
+    topics: ['Wazuh', 'SIEM', 'SOC / Blue Team', 'SOAR', 'Incident triage', 'Hardening', 'RBAC'],
+    basis: 'project',
+    evidence: { fr: 'Projets CyberSentinel-AI et SOC Audit 360 : détection, corrélation, triage et réponse simulée.', en: 'CyberSentinel-AI and SOC Audit 360: detection, correlation, triage and simulated response.' },
   },
   {
     id: 'grc',
