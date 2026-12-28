@@ -92,7 +92,15 @@ export const projects: Project[] = [
         "en": "Local prototype; false positives and generalization need further evaluation before deployment. SOAR responses remain simulated."
       }
     ],
-    "screenshots": [],
+    "screenshots": [
+      {
+        "src": "/assets/cybersentinel-model-comparison.png",
+        "alt": {
+          "fr": "Comparaison provisoire des quatre modèles sur les flux officiels uniques : précision, rappel, F1, FPR et FNR ; protocole distinct des 900 flux réservés.",
+          "en": "Provisional comparison of four models on unique official flows: precision, recall, F1, FPR and FNR; separate protocol from the 900 reserved flows."
+        }
+      }
+    ],
     "github": null
   },
   {
