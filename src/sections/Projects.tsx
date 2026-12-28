@@ -13,7 +13,7 @@ import '../styles/project-evidence.css'
 
 const kindLabel = { academic: { fr: 'Projet académique', en: 'Academic project' }, simulation: { fr: 'Simulation de crise', en: 'Crisis simulation' }, lab: { fr: 'Laboratoire pratique', en: 'Practical lab' }, internship: { fr: 'Projet de stage', en: 'Internship project' }, repository: { fr: 'Projet GitHub', en: 'GitHub project' } }
 const statusLabel = { draft: { fr: 'À documenter', en: 'To document' }, listed: { fr: 'Mention au CV', en: 'CV-listed' }, documented: { fr: 'Documenté', en: 'Documented' }, reported: { fr: 'Terminé', en: 'Completed' } }
-const initialCount = 6
+const initialCount = 8
 
 export function Projects({ locale }: { locale: Locale }) {
   const [filter, setFilter] = useState<'all' | ProjectCategory>('all')
@@ -34,7 +34,7 @@ export function Projects({ locale }: { locale: Locale }) {
       {visible.some(project => project.status === 'listed') && <p className="project-source-note"><Info size={14} /><span>{fr ? '« Mention au CV » : sujet renseigné dans le CV, résultats et preuves complémentaires à détailler.' : '“CV-listed”: included in the CV, with outcomes and further evidence still to be detailed.'}</span></p>}
       <div className="projects-grid" id="project-cards">
         {visible.map(project => <Reveal key={project.id}><article className="project-card">
-          <button type="button" className="project-image-button" onClick={() => setSelected(project)} aria-label={`${fr ? 'Voir les détails' : 'View details'} — ${localize(project.title, locale)}`}><ProjectVisual category={project.category} locale={locale} /><span className="project-image-open"><ArrowUpRight size={20} /></span></button>
+          <button type="button" className="project-image-button" onClick={() => setSelected(project)} aria-label={`${fr ? 'Voir les détails' : 'View details'} — ${localize(project.title, locale)}`}><ProjectVisual project={project} locale={locale} /><span className="project-image-open"><ArrowUpRight size={20} /></span></button>
           <div className="project-card-content">
             <div className="project-meta mono"><span>{localize(kindLabel[project.kind], locale)}</span><span className={`project-status ${project.status}`}>{localize(statusLabel[project.status], locale)}</span></div>
             <h3>{localize(project.title, locale)}</h3><p>{localize(project.summary, locale)}</p>
@@ -82,7 +82,7 @@ function ProjectDialog({ project, locale, onClose }: { project: Project; locale:
       <div className="dialog-block dialog-results"><h3>{fr ? 'Résultats & enseignements' : 'Results & lessons'}</h3><p>{localize(project.results, locale)}</p></div>
       {!!project.limitations?.length && <div className="dialog-block dialog-limitations"><h3>{fr ? 'Limites & perspectives' : 'Limitations & next steps'}</h3><ul>{project.limitations.map((limitation, i) => <li key={i}>{localize(limitation, locale)}</li>)}</ul></div>}
       <div className="dialog-block"><h3>{fr ? 'Technologies & concepts' : 'Technologies & concepts'}</h3><div className="project-tags">{project.technologies.map(tech => <span className="tag" key={tech}>{tech}</span>)}{!project.technologies.length && <p>{fr ? 'À renseigner.' : 'To be added.'}</p>}</div></div>
-      <div className="dialog-block"><h3>{fr ? 'Captures & pièces jointes' : 'Screenshots & supporting material'}</h3>{project.screenshots.some(item => publicAssetUrl(item.src)) ? project.screenshots.filter(item => publicAssetUrl(item.src)).map((item, i) => <img key={i} src={publicAssetUrl(item.src)} alt={localize(item.alt, locale)} className="project-screenshot" loading="lazy" />) : <p className="screenshot-placeholder">{fr ? 'Aucune capture fournie pour le moment.' : 'No screenshots supplied yet.'}</p>}</div>
+      <div className="dialog-block"><h3>{fr ? 'Captures & pièces jointes' : 'Screenshots & supporting material'}</h3>{project.screenshots.some(item => publicAssetUrl(item.src)) ? project.screenshots.filter(item => publicAssetUrl(item.src)).map((item, i) => <img key={i} src={publicAssetUrl(item.src)} alt={localize(item.alt, locale)} className="project-screenshot" loading="lazy" />) : <p className="screenshot-placeholder">{fr ? 'Aucune capture réelle fournie ; le visuel ci-dessous est une maquette illustrative.' : 'No actual screenshot supplied; the visual below is an illustrative mockup.'}</p>}{!project.screenshots.some(item => publicAssetUrl(item.src)) && <ProjectVisual project={project} locale={locale} detail />}</div>
       {project.repositoryVisibility === 'confidential'
         ? <p className="confidential-repository"><LockKeyhole size={17} /><span>{fr ? 'Dépôt confidentiel — le code et les documents internes ne sont pas diffusés.' : 'Confidential repository — source code and internal documents are not shared.'}</span></p>
         : <ConfigLink href={project.github} className="button button-secondary" missingLabel={fr ? 'Dépôt GitHub à renseigner' : 'GitHub repository to be added'}><Github size={16} />{project.github ? (fr ? 'Consulter le dépôt' : 'View repository') : (fr ? 'Dépôt à renseigner' : 'Repository to be added')}</ConfigLink>}

@@ -205,9 +205,9 @@ describe('simulated terminal interactions', () => {
 describe('project filters and detail dialog', () => {
   it('expands and reduces the list, then resets expansion when filtering', () => {
     render(<Projects locale="fr" />)
-    expect(screen.getAllByRole('article')).toHaveLength(6)
+    expect(screen.getAllByRole('article')).toHaveLength(8)
     expect(screen.getByRole('status').textContent).toBe(`${String(projects.length).padStart(2, '0')} FICHES`)
-    const expand = screen.getByRole('button', { name: `Voir les ${projects.length - 6} autres fiches` })
+    const expand = screen.getByRole('button', { name: `Voir les ${projects.length - 8} autres fiches` })
     expect(expand.getAttribute('aria-expanded')).toBe('false')
     expect(document.getElementById(expand.getAttribute('aria-controls')!)).toBeTruthy()
     fireEvent.click(expand)
@@ -215,8 +215,8 @@ describe('project filters and detail dialog', () => {
     const reduce = screen.getByRole('button', { name: 'Réduire la liste' })
     expect(reduce.getAttribute('aria-expanded')).toBe('true')
     fireEvent.click(reduce)
-    expect(screen.getAllByRole('article')).toHaveLength(6)
-    fireEvent.click(screen.getByRole('button', { name: `Voir les ${projects.length - 6} autres fiches` }))
+    expect(screen.getAllByRole('article')).toHaveLength(8)
+    fireEvent.click(screen.getByRole('button', { name: `Voir les ${projects.length - 8} autres fiches` }))
 
     const filters = screen.getByRole('group', { name: 'Filtrer les projets' })
     const category = projectCategories.find((item) => item.id === 'network')!
@@ -231,15 +231,16 @@ describe('project filters and detail dialog', () => {
 
     const all = within(filters).getByRole('button', { name: /^Tous/ })
     fireEvent.click(all)
-    expect(screen.getAllByRole('article')).toHaveLength(6)
+    expect(screen.getAllByRole('article')).toHaveLength(8)
     expect(screen.getByRole('status').textContent).toBe(`${String(projects.length).padStart(2, '0')} FICHES`)
-    expect(screen.getByRole('button', { name: `Voir les ${projects.length - 6} autres fiches` }).getAttribute('aria-expanded')).toBe('false')
+    expect(screen.getByRole('button', { name: `Voir les ${projects.length - 8} autres fiches` }).getAttribute('aria-expanded')).toBe('false')
     expect(all.getAttribute('aria-pressed')).toBe('true')
     expect(filter.getAttribute('aria-pressed')).toBe('false')
   })
 
   it('shows the PFA evidence, screenshots and limitations without losing modal cleanup', () => {
     render(<Projects locale="fr" />)
+    fireEvent.click(screen.getByRole('button', { name: `Voir les ${projects.length - 8} autres fiches` }))
     const entry = projects.find((project) => project.id === 'pfa-devsecops')!
     const firstCard = screen.getByRole('heading', { name: entry.title.fr }).closest('article')!
     const previousOverflow = document.body.style.overflow

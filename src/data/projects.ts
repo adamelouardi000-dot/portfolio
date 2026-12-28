@@ -206,6 +206,7 @@ export const projects: Project[] = [
       }
     ],
     "technologies": [
+      "AWS",
       "Cloud Security",
       "IAM",
       "Penetration Testing",
@@ -312,6 +313,49 @@ export const projects: Project[] = [
     ],
     "screenshots": [],
     "github": null
+  },
+  {
+    id: 'geffe-cryptanalysis', category: 'cryptography', kind: 'academic', status: 'documented',
+    title: { fr: 'Cryptanalyse du générateur de Geffe', en: 'Geffe generator cryptanalysis' },
+    summary: { fr: 'Implémentation Python du générateur à trois LFSR et cryptanalyse statistique : recherche exhaustive, guidée par corrélation et décision avec seuil.', en: 'Python implementation of the three-LFSR generator and statistical cryptanalysis: exhaustive, correlation-guided and threshold-based methods.' },
+    period: { fr: '2026–2027 · 5e année · EMSI Rabat', en: '2026–2027 · Fifth year · EMSI Rabat' },
+    role: { fr: 'Projet réalisé par Adam ELOUARDI et Zakaria BOUKHRIS.', en: 'Project completed by Adam ELOUARDI and Zakaria BOUKHRIS.' },
+    evidence: { fr: 'Rapport final : 48 825 cas expérimentaux.', en: 'Final report: 48,825 experimental cases.' },
+    objectives: [{ fr: 'Étudier les dépendances statistiques et les limites de ce chiffrement à flot pédagogique.', en: 'Study statistical dependencies and the limitations of this educational stream cipher.' }],
+    technologies: ['Python', 'LFSR', 'Geffe', 'Statistical correlation', 'Cryptanalysis'],
+    methodology: [{ fr: 'Comparer trois approches sur 15 longueurs de flot et 3 255 combinaisons d’états ; développer une interface de démonstration.', en: 'Compare three approaches across 15 keystream lengths and 3,255 state combinations; build a demonstration interface.' }],
+    results: { fr: '23 bits suffisent à identifier de manière unique les 3 255 combinaisons dans ce modèle. À 192 bits, récupération exacte de 100 % des cas testés, sans erreur ni abstention pour la méthode à seuil.', en: '23 bits uniquely identify all 3,255 combinations in this model. At 192 bits, the threshold-based method recovers 100% of tested cases with no errors or abstentions.' },
+    limitations: [{ fr: 'Modèle pédagogique de petite taille, flot exact et aligné ; aucun résultat généralisé aux chiffrements modernes.', en: 'Small educational model with exact aligned keystream; results do not generalize to modern ciphers.' }],
+    screenshots: [
+      { src: '/assets/geffe-interface.jpg', alt: { fr: 'Interface réelle de chiffrement et récupération des états — rapport', en: 'Actual encryption and state recovery interface — report' } },
+      { src: '/assets/geffe-recovery.jpg', alt: { fr: 'Interface réelle de récupération à l’aveugle — rapport', en: 'Actual blind recovery interface — report' } },
+      { src: '/assets/geffe-threshold.png', alt: { fr: 'Graphique expérimental de récupération et abstention — rapport', en: 'Experimental recovery and abstention plot — report' } }
+    ], github: null,
+  },
+  cvProject({
+    id: 'smartcity-audit', category: 'network', status: 'listed',
+    title: { fr: 'SMARTCITY — Audit de cybersécurité', en: 'SMARTCITY — Cybersecurity audit' },
+    summary: { fr: 'Audit d’une infrastructure Smart City, évaluation des vulnérabilités et recommandations de sécurisation.', en: 'Smart City infrastructure audit, vulnerability assessment and security recommendations.' },
+    technologies: ['Cybersecurity audit', 'IoT', 'Risk assessment', 'Remediation'],
+    period: { fr: '2026–2027 · 5e année · EMSI Rabat', en: '2026–2027 · Fifth year · EMSI Rabat' },
+  }),
+  cvProject({
+    id: 'kawkab-grc', category: 'grc', status: 'listed',
+    title: { fr: 'Kawkab Assurance — GRC', en: 'Kawkab Assurance — GRC' },
+    summary: { fr: 'Gouvernance SSI, analyse des risques cyber et conformité dans le secteur des assurances.', en: 'Information security governance, cyber risk assessment and compliance in the insurance sector.' },
+    technologies: ['GRC', 'ISO 27001', 'ISO 27005', 'Risk management'],
+    period: { fr: '2026–2027 · 5e année · EMSI Rabat', en: '2026–2027 · Fifth year · EMSI Rabat' },
+  }),
+  {
+    id: 'linuxsec-lab', category: 'lab', kind: 'lab', status: 'draft',
+    title: { fr: 'LinuxSec-Lab — Sécurité et durcissement Linux', en: 'LinuxSec-Lab — Linux security and hardening' },
+    summary: { fr: 'Laboratoire de sécurité Linux : administration, contrôle des accès, surveillance et durcissement.', en: 'Linux security lab: administration, access control, monitoring and hardening.' },
+    technologies: ['Linux', 'SSH', 'Hardening', 'Log analysis'],
+    objectives: [{ fr: 'Évaluer puis améliorer les contrôles de sécurité système.', en: 'Assess and improve system security controls.' }],
+    methodology: [{ fr: 'Audit des configurations, collecte de traces, supervision et remédiation.', en: 'Configuration audit, log collection, monitoring and remediation.' }],
+    results: { fr: 'Travaux de laboratoire à documenter avec les captures et résultats de validation.', en: 'Lab work to be documented with screenshots and validation results.' },
+    evidence: { fr: 'Projet personnel ; justificatifs détaillés à ajouter.', en: 'Personal project; detailed evidence to follow.' },
+    screenshots: [], github: null,
   },
   {
     id: 'pfa-devsecops', category: 'devsecops', kind: 'academic', status: 'documented',

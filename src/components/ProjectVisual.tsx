@@ -1,16 +1,60 @@
-import { ArrowRight, Box, Code2, FileCode2, LockKeyhole, Radio, ShieldAlert, ShieldCheck, TerminalSquare } from 'lucide-react'
-import type { Locale, ProjectCategory } from '../data/types'
+import { ArrowRight, Activity, ShieldCheck, Database, LockKeyhole, Radio, TerminalSquare, Code2, Boxes, ChartNoAxesCombined, Network, FileCheck2 } from 'lucide-react'
+import type { Locale, Project } from '../data/types'
+import { publicAssetUrl } from '../lib/assets'
 
-export function ProjectVisual({ category, locale }: { category: ProjectCategory; locale: Locale }) {
+const flows: Record<string, [string, string, string]> = {
+  'cybersentinel-ai': ['UNSW-NB15', 'Random Forest', 'SOC / SOAR'],
+  'soc-audit-360': ['Logs', 'Wazuh SIEM', 'Alerts'],
+  'ethical-hacking-project-10': ['AWS IAM', 'Access review', 'Remediation'],
+  'pfa-cloud-security': ['Docker image', 'Kubernetes', 'Falco / Wazuh'],
+  'geffe-cryptanalysis': ['LFSR × 3', 'Correlation', 'State recovery'],
+  'smartcity-audit': ['IoT network', 'Security audit', 'Controls'],
+  'kawkab-grc': ['Assets', 'Risk assessment', 'Treatment'],
+  'linuxsec-lab': ['Linux host', 'Log analysis', 'Hardening'],
+  'pfa-devsecops': ['Source code', 'Security scans', 'Docker image'],
+  'app33': ['React', 'Firebase / RBAC', 'Docker'],
+  'dentaltech': ['Patients', 'Application', 'Data'],
+  'network-monitoring': ['Network probes', 'Latency / Loss', 'Monitoring'],
+  'zabbix': ['Hosts', 'Zabbix', 'Monitoring'],
+  'linux-server': ['RAID / LVM', 'Linux services', 'Access control'],
+  'site-to-site-vpn': ['Site A', 'VPN tunnel', 'Site B'],
+  'web-security': ['Web application', 'Assessment', 'Hardening'],
+  'restaurant': ['Menu', 'Orders', 'Customers'],
+  'energy-ml': ['Data', 'ML models', 'Classification'],
+  'rsa': ['RSA modulus', 'Factorization', 'Analysis'],
+  'tls': ['Client', 'TLS handshake', 'Server'],
+  'kasbah': ['Incident', 'Crisis response', 'Review'],
+}
+const symbols = {network: Network, devsecops: Boxes, cryptography: LockKeyhole, grc: FileCheck2, lab: TerminalSquare, development: Code2}
+const labels = {network:'NETWORK SECURITY',devsecops:'CLOUD & DEVSECOPS',cryptography:'CRYPTANALYSIS',grc:'RISK & GOVERNANCE',lab:'SECURITY LAB',development:'DEVELOPMENT'}
+const metrics: Record<string, { value: string; label: string }[]> = {
+  'cybersentinel-ai': [{value:'97.33%',label:'Recall · Red Team'},{value:'900',label:'Network flows'}],
+  'pfa-cloud-security': [{value:'9 → 4',label:'Critical CVEs · Trivy'},{value:'181',label:'CIS checks'}],
+  'geffe-cryptanalysis': [{value:'48,825',label:'Experimental cases'},{value:'23 bits',label:'Unique state identification'}],
+}
+
+export function ProjectVisual({ project, locale, detail = false }: { project: Project; locale: Locale; detail?: boolean }) {
   const fr = locale === 'fr'
-  return <div className={`project-visual project-visual-${category}`} aria-hidden="true">
-    <div className="project-visual-grid" />
-    {category === 'devsecops' && <div className="devsecops-visual"><div><Code2 size={28} strokeWidth={1.2} /><span>CODE</span></div><ArrowRight size={17} /><div><Box size={28} strokeWidth={1.2} /><span>IMAGE</span></div><ArrowRight size={17} /><div><ShieldCheck size={28} strokeWidth={1.2} /><span>SCAN</span></div><p className="mono">{fr ? 'CONSTRUIRE · CONTRÔLER · DURCIR' : 'BUILD · CHECK · HARDEN'}</p></div>}
-    {category === 'development' && <div className="development-visual"><span className="mono">&lt; / &gt;</span><Code2 size={30} strokeWidth={1.2} /><p className="mono">{fr ? 'STRUCTURER · DÉVELOPPER · ANALYSER' : 'STRUCTURE · DEVELOP · ANALYZE'}</p></div>}
-    {category === 'cryptography' && <div className="crypto-visual"><div className="crypto-equation">n <span>=</span> p <span>×</span> q</div><div className="crypto-branches"><span>FERMAT</span><span className="crypto-line" /><LockKeyhole size={21} /><span className="crypto-line" /><span>POLLARD ρ</span></div><div className="crypto-caption mono">{fr ? 'DE LA THÉORIE AUX FACTEURS' : 'FROM THEORY TO FACTORS'}</div></div>}
-    {category === 'network' && <div className="network-visual"><div className="network-device"><FileCode2 size={27} strokeWidth={1.2} /><span>CLIENT</span></div><div className="network-tunnel"><span className="mono">TLS</span><div className="tunnel-line"><i /><LockKeyhole size={20} /><ArrowRight size={17} /></div><small>HTTPS</small></div><div className="network-device"><Radio size={27} strokeWidth={1.2} /><span>SERVER</span></div><span className="network-caption mono">{fr ? 'COMPRENDRE CHAQUE ÉCHANGE' : 'UNDERSTAND EVERY EXCHANGE'}</span></div>}
-    {category === 'grc' && <div className="crisis-visual"><div className="crisis-radar"><span /><span /><ShieldAlert size={33} strokeWidth={1.2} /></div><div className="crisis-steps mono"><span><i />{fr ? 'IDENTIFIER' : 'IDENTIFY'}</span><span><i />{fr ? 'DÉCIDER' : 'DECIDE'}</span><span><i />{fr ? 'RÉPONDRE' : 'RESPOND'}</span></div></div>}
-    {category === 'lab' && <div className="lab-visual"><TerminalSquare size={36} strokeWidth={1} /><span className="mono">~/labs/next-exploration</span><span className="lab-cursor" /></div>}
-    <span className="project-illustration-label mono">{fr ? 'SCHÉMA ILLUSTRATIF' : 'ILLUSTRATIVE DIAGRAM'}</span>
+  const first = project.screenshots[0]
+  const image = first && publicAssetUrl(first.src)
+  const Symbol = symbols[project.category]
+  const flow = flows[project.id] ?? [project.technologies[0] ?? 'Inputs', project.technologies[1] ?? 'Analysis', project.technologies[2] ?? 'Review']
+  const stats = metrics[project.id]
+  return <div className={`project-visual project-visual-${project.category} project-screen ${image ? 'project-screen-real' : ''} ${detail ? 'project-screen-detail' : ''}`}>
+    {image && !detail ? <><img src={image} alt={first.alt[locale]} loading="lazy" /><span className="project-screen-label">{fr ? 'VISUEL DU PROJET' : 'PROJECT VISUAL'}</span></> :
+    <div className="project-screen-window">
+      <div className="project-screen-top"><div className="project-screen-dots"><i/><i/><i/></div><span>{labels[project.category]}</span><Activity size={12}/></div>
+      <div className="project-screen-main">
+        <div className="project-screen-heading"><Symbol size={20}/><strong>{project.title[locale]}</strong></div>
+        <div className="project-screen-flow">
+          <div><Database size={17}/><span>{flow[0]}</span></div><ArrowRight size={13}/>
+          <div><Symbol size={18}/><span>{flow[1]}</span></div><ArrowRight size={13}/>
+          <div><ShieldCheck size={17}/><span>{flow[2]}</span></div>
+        </div>
+        {stats ? <div className="project-screen-metrics">{stats.map(stat=><div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div> :
+        <div className="project-screen-tools"><Radio size={12}/>{project.technologies.slice(0,3).join(' · ') || (fr ? 'Concept de projet' : 'Project concept')}<ChartNoAxesCombined size={13}/></div>}
+      </div>
+      <span className="project-screen-label">{fr ? 'MAQUETTE ILLUSTRATIVE · PAS UNE CAPTURE RÉELLE' : 'ILLUSTRATIVE MOCKUP · NOT A REAL SCREENSHOT'}</span>
+    </div>}
   </div>
 }
