@@ -64,7 +64,7 @@ export function getTerminalResponse(input: string, locale: Locale): TerminalResp
       return {
         kind: 'output',
         lines: projects.length > 0
-          ? projects.map((project) => `${localize(project.title, locale)}${project.status === 'draft' ? (fr ? ' [À documenter]' : ' [To document]') : project.status === 'listed' ? (fr ? ' [Mention au CV]' : ' [CV-listed]') : ''}${project.repositoryVisibility === 'confidential' ? (fr ? ' [Dépôt confidentiel]' : ' [Confidential repository]') : ''}`)
+          ? projects.map((project) => `${localize(project.title, locale)}${project.status === 'draft' ? (fr ? ' [À documenter]' : ' [To document]') : project.status === 'listed' ? (fr ? ' [Mention au CV]' : ' [CV-listed]') : project.status === 'reported' ? (fr ? ' [Terminé]' : ' [Completed]') : ''}${project.repositoryVisibility === 'confidential' ? (fr ? ' [Dépôt confidentiel]' : ' [Confidential repository]') : ''}`)
           : [fr ? 'Les projets seront ajoutés ici.' : 'Projects will be added here.'],
       }
     case 'certifications':

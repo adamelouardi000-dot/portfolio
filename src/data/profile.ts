@@ -28,8 +28,8 @@ export const profile = {
     en: 'Seeking a final-year internship in 2027',
   },
   bio: {
-    fr: 'Étudiant en 5e année à l\'EMSI Rabat, mes stages chez SEPRET et DXC Technology m\'ont permis de travailler sur le durcissement applicatif, le contrôle d\'accès et Linux.\n\nEn cinquième année, je développe CyberSentinel-AI (détection et réponse SOC simulée), SOC Audit 360 (Wazuh), LinuxSec-Lab (Ethical Hacking) et un PFA de sécurité Cloud conteneurisée en cours. Mon PFA précédent portait sur le DevSecOps et le durcissement d\'une application Django. Je recherche un PFE en 2027 en cybersécurité, SOC / Blue Team, sécurité des infrastructures ou DevSecOps.',
-    en: 'As a fifth-year engineering student at EMSI Rabat, my internships at SEPRET and DXC Technology involved application hardening, access control and Linux.\n\nMy fifth-year projects include CyberSentinel-AI (detection and simulated SOC response), SOC Audit 360 (Wazuh), LinuxSec-Lab (Ethical Hacking) and ongoing containerized cloud infrastructure security work. My previous year-end project focused on DevSecOps and hardening a Django application. I am seeking a final-year internship in 2027 in cybersecurity, SOC / Blue Team, infrastructure security or DevSecOps.',
+    fr: 'Étudiant en 5e année à l\'EMSI Rabat, mes stages chez SEPRET et DXC Technology m\'ont permis de travailler sur le durcissement applicatif, le contrôle d\'accès et Linux.\n\nEn cinquième année, je développe CyberSentinel-AI (détection et réponse SOC simulée), SOC Audit 360 (Wazuh), Advanced Cloud Penetration Testing (projet individuel n°10) et mon PFA finalisé d’audit et de durcissement Docker/Kubernetes. Mon PFA précédent portait sur le DevSecOps et le durcissement d\'une application Django. Je recherche un PFE en 2027 en cybersécurité, SOC / Blue Team, sécurité des infrastructures ou DevSecOps.',
+    en: 'As a fifth-year engineering student at EMSI Rabat, my internships at SEPRET and DXC Technology involved application hardening, access control and Linux.\n\nMy fifth-year projects include CyberSentinel-AI (detection and simulated SOC response), SOC Audit 360 (Wazuh), Advanced Cloud Penetration Testing (individual project no. 10) and my completed Docker/Kubernetes security PFA. My previous year-end project focused on DevSecOps and hardening a Django application. I am seeking a final-year internship in 2027 in cybersecurity, SOC / Blue Team, infrastructure security or DevSecOps.',
   },
   contactLead: {
     fr: 'Un PFE pour contribuer à la sécurité de vos applications et infrastructures.',
@@ -110,9 +110,9 @@ export const skillCategories: SkillCategory[] = [
       fr: 'Sécuriser progressivement une chaîne de conteneurisation et ses contrôles.',
       en: 'Incrementally securing a containerization chain and its security checks.',
     },
-    topics: ['Docker', 'Docker Compose', 'Django', 'PostgreSQL', 'Trivy'],
+    topics: ['Docker', 'Kubernetes', 'Kind', 'NetworkPolicy', 'Trivy', 'SBOM', 'Falco', 'Wazuh'],
     basis: 'project',
-    evidence: { fr: 'Rapport PFA : conteneurisation, durcissement non-root et scans locaux. CI/CD complet en perspective.', en: 'PFA report: containerization, non-root hardening and local scans. Full CI/CD remains future work.' },
+    evidence: { fr: 'Rapport PFA 2026–2027 : audit CIS, durcissement Kubernetes, segmentation, analyse Trivy et supervision Falco/Wazuh.', en: '2026–2027 PFA report: CIS audits, Kubernetes hardening, segmentation, Trivy scans and Falco/Wazuh monitoring.' },
   },
   {
     id: 'programming',

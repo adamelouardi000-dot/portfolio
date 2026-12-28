@@ -12,7 +12,7 @@ import { publicAssetUrl } from '../lib/assets'
 import '../styles/project-evidence.css'
 
 const kindLabel = { academic: { fr: 'Projet académique', en: 'Academic project' }, simulation: { fr: 'Simulation de crise', en: 'Crisis simulation' }, lab: { fr: 'Laboratoire pratique', en: 'Practical lab' }, internship: { fr: 'Projet de stage', en: 'Internship project' }, repository: { fr: 'Projet GitHub', en: 'GitHub project' } }
-const statusLabel = { draft: { fr: 'À documenter', en: 'To document' }, listed: { fr: 'Mention au CV', en: 'CV-listed' }, documented: { fr: 'Documenté', en: 'Documented' } }
+const statusLabel = { draft: { fr: 'À documenter', en: 'To document' }, listed: { fr: 'Mention au CV', en: 'CV-listed' }, documented: { fr: 'Documenté', en: 'Documented' }, reported: { fr: 'Terminé', en: 'Completed' } }
 const initialCount = 6
 
 export function Projects({ locale }: { locale: Locale }) {
@@ -73,6 +73,7 @@ function ProjectDialog({ project, locale, onClose }: { project: Project; locale:
       {project.period && <p className="project-period mono">{localize(project.period, locale)}</p>}
       {project.evidence && <p className="project-evidence dialog-evidence"><Info size={14} />{localize(project.evidence, locale)}</p>}
       {project.status === 'draft' && <p className="dialog-draft"><Info size={16} />{fr ? 'Contenu provisoire — réalisations et résultats à confirmer.' : 'Draft content — work and results to be confirmed.'}</p>}
+      {project.status === 'reported' && <p className="dialog-draft"><Info size={16} />{fr ? 'Projet terminé selon son auteur ; justificatifs techniques à venir.' : 'Project completed as reported by its author; technical evidence to follow.'}</p>}
       {project.status === 'listed' && <p className="dialog-draft"><Info size={16} />{fr ? 'Sujet décrit au CV. Les résultats détaillés et justificatifs restent à compléter.' : 'Topic described in the CV. Detailed outcomes and supporting material remain to be added.'}</p>}
       {project.role && <div className="dialog-block"><h3>{fr ? 'Rôle & cadre' : 'Role & context'}</h3><p>{localize(project.role, locale)}</p></div>}
       <div className="dialog-block"><h3>{fr ? 'Contexte & problématique' : 'Context & problem'}</h3><p>{localize(project.summary, locale)}</p></div>

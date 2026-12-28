@@ -171,69 +171,56 @@ export const projects: Project[] = [
     "github": null
   },
   {
-    "id": "linuxsec-lab",
+    "id": "ethical-hacking-project-10",
     "category": "lab",
-    "kind": "lab",
-    "status": "documented",
+    "kind": "academic",
+    "status": "reported",
     "title": {
-      "fr": "LinuxSec-Lab — Ethical Hacking & durcissement Linux",
-      "en": "LinuxSec-Lab — Ethical Hacking & Linux hardening"
+      "fr": "Advanced Cloud Penetration Testing — Projet 10",
+      "en": "Advanced Cloud Penetration Testing — Project 10"
     },
     "summary": {
-      "fr": "Évaluation de sécurité Linux dans un laboratoire virtualisé autorisé : analyse des risques, contrôle des accès, supervision et remédiation.",
-      "en": "Linux security assessment in an authorized virtual lab: risk analysis, access control, monitoring and remediation."
+      "fr": "Projet individuel terminé du module Ethical Hacking and Pentesting, consacré à l’évaluation de la sécurité d’environnements Cloud et des contrôles d’accès.",
+      "en": "Completed individual project for the Ethical Hacking and Pentesting module, focused on cloud security assessment and access controls."
     },
     "period": {
       "fr": "2026–2027 · 5e année · EMSI Rabat",
       "en": "2026–2027 · Fifth year · EMSI Rabat"
     },
     "role": {
-      "fr": "Projet 7 du module Ethical Hacking and Pentesting ; réalisation et documentation d'un laboratoire de sécurité Linux.",
-      "en": "Project 7 for the Ethical Hacking and Pentesting module; implementation and documentation of a Linux security lab."
+      "fr": "Réalisation technique individuelle par Adam ELOUARDI.",
+      "en": "Individual technical implementation by Adam ELOUARDI."
     },
     "evidence": {
-      "fr": "Laboratoire académique et documentation technique ; recette finale à confirmer.",
-      "en": "Academic lab and technical documentation; final acceptance pending confirmation."
+      "fr": "Projet terminé selon son auteur ; captures, rapport et résultats techniques détaillés à ajouter.",
+      "en": "Project completed as reported by its author; screenshots, report and detailed technical results to follow."
     },
     "objectives": [
       {
-        "fr": "Évaluer les contrôles de sécurité de systèmes Linux dans un environnement isolé.",
-        "en": "Assess Linux security controls in an isolated environment."
+        "fr": "Étudier les risques Cloud liés aux identités, aux permissions et aux erreurs de configuration.",
+        "en": "Study cloud security risks related to identities, permissions and misconfigurations."
       },
       {
-        "fr": "Mettre en relation constats, risques, détection et mesures correctives.",
-        "en": "Connect findings, risks, detection and remediation."
+        "fr": "Évaluer les contrôles de sécurité dans un cadre autorisé et documenter les pistes de remédiation.",
+        "en": "Assess security controls in an authorized environment and document remediation opportunities."
       }
     ],
     "technologies": [
-      "Linux",
-      "Kali Linux",
-      "Ubuntu Server",
-      "Metasploitable 2",
-      "VirtualBox",
-      "SSH",
-      "UFW"
+      "Cloud Security",
+      "IAM",
+      "Penetration Testing",
+      "Security Assessment"
     ],
     "methodology": [
       {
-        "fr": "Préparer des machines virtuelles isolées et documenter leur configuration de référence.",
-        "en": "Prepare isolated virtual machines and document baseline configuration."
-      },
-      {
-        "fr": "Évaluer les vulnérabilités, les accès et les permissions ; documenter les constats et les mesures de durcissement.",
-        "en": "Assess vulnerabilities, access and permissions; document findings and hardening measures."
+        "fr": "Cadrage du périmètre d’audit Cloud, analyse des contrôles d’accès et des mauvaises configurations. Les outils précis et le protocole final seront détaillés avec les preuves.",
+        "en": "Cloud assessment scoping, access-control and misconfiguration analysis. The exact tools and final protocol will be documented with the supporting evidence."
       }
     ],
     "results": {
-      "fr": "Laboratoire documenté et phases d'évaluation technique réalisées ; le bilan consolidé et la recette finale restent à confirmer.",
-      "en": "Documented lab and technical assessment phases completed; consolidated results and final acceptance remain to be confirmed."
+      "fr": "Projet terminé individuellement. Les résultats chiffrés, captures et preuves de validation seront ajoutés à partir des livrables originaux ; aucun score n’est revendiqué à ce stade.",
+      "en": "Individually completed project. Numerical results, screenshots and validation evidence will be added from the original deliverables; no performance scores are claimed yet."
     },
-    "limitations": [
-      {
-        "fr": "Travaux réalisés dans un cadre académique autorisé ; aucun résultat de pentest sur une infrastructure tierce n'est revendiqué.",
-        "en": "Work carried out in an authorized academic lab; no third-party infrastructure penetration test is claimed."
-      }
-    ],
     "screenshots": [],
     "github": null
   },
@@ -241,62 +228,86 @@ export const projects: Project[] = [
     "id": "pfa-cloud-security",
     "category": "devsecops",
     "kind": "academic",
-    "status": "draft",
+    "status": "documented",
     "title": {
-      "fr": "PFA — Sécurisation d'une infrastructure Cloud conteneurisée",
-      "en": "PFA — Containerized Cloud Infrastructure Security"
+      "fr": "PFA Cloud Security — Audit & durcissement Docker/Kubernetes",
+      "en": "Cloud Security PFA — Docker & Kubernetes audit and hardening"
     },
     "summary": {
-      "fr": "Conception et sécurisation d'une infrastructure cloud conteneurisée : architecture, segmentation réseau et contrôle des accès.",
-      "en": "Design and security of a containerized cloud infrastructure: architecture, network segmentation and access control."
+      "fr": "PFA terminé : sécurisation d’une application Django/Nginx/PostgreSQL sur un cluster Kubernetes à trois nœuds, avec audit CIS, analyse des images, contrôle d’admission, segmentation, supervision et réponse aux incidents.",
+      "en": "Completed year-end project securing a Django/Nginx/PostgreSQL application on a three-node Kubernetes cluster, with CIS auditing, image scanning, admission control, network segmentation, monitoring and incident response."
     },
     "period": {
       "fr": "2026–2027 · 5e année · EMSI Rabat",
       "en": "2026–2027 · Fifth year · EMSI Rabat"
     },
     "role": {
-      "fr": "PFA de cinquième année réalisé en binôme ; projet en cours.",
-      "en": "Fifth-year engineering project developed in a two-person team; work in progress."
+      "fr": "Projet de fin d’année réalisé en binôme par Adam ELOUARDI et Zakaria BOUKHRIS, encadré par le Pr Hatim Jaadouni.",
+      "en": "Year-end engineering project completed by Adam ELOUARDI and Zakaria BOUKHRIS, supervised by Prof. Hatim Jaadouni."
     },
     "evidence": {
-      "fr": "Architecture et environnement de travail en cours de validation.",
-      "en": "Architecture and working environment under validation."
+      "fr": "Rapport final du PFA, décembre 2026 — mesures documentées sur le laboratoire académique (25–28 décembre).",
+      "en": "Final PFA report, December 2026 — documented academic lab measurements (December 25–28)."
     },
     "objectives": [
       {
-        "fr": "Concevoir une infrastructure segmentée et définir les contrôles de sécurité adaptés.",
-        "en": "Design a segmented infrastructure and define appropriate security controls."
+        "fr": "Réduire les risques liés à l’hôte, aux images, aux identités, aux flux réseau et au runtime sans interrompre volontairement le service.",
+        "en": "Reduce host, image, identity, network and runtime risks while preserving service availability."
       },
       {
-        "fr": "Valider les communications autorisées et les règles de filtrage.",
-        "en": "Validate permitted communications and filtering rules."
+        "fr": "Évaluer les protections et la détection à l’aide de scénarios contrôlés, puis documenter les risques résiduels.",
+        "en": "Evaluate protections and detection using controlled scenarios, then document residual risks."
       }
     ],
     "technologies": [
-      "Cloud security",
-      "Containers",
-      "Network segmentation",
-      "Firewall",
-      "ACL"
+      "Docker",
+      "Kubernetes / Kind",
+      "Ubuntu Server",
+      "kube-bench",
+      "OpenSCAP",
+      "Docker Bench",
+      "Trivy",
+      "CycloneDX SBOM",
+      "Falco",
+      "Wazuh",
+      "Nginx",
+      "Django",
+      "PostgreSQL"
     ],
     "methodology": [
       {
-        "fr": "Concevoir l'architecture et préparer les machines de l'environnement.",
-        "en": "Design the architecture and prepare the environment's machines."
+        "fr": "Concevoir un cluster Kind à trois nœuds et un SOC sur deux VM distinctes ; modéliser 11 risques avec STRIDE.",
+        "en": "Design a three-node Kind cluster and SOC across two VMs; model 11 risks with STRIDE."
       },
       {
-        "fr": "Configurer et valider les politiques de filtrage et de contrôle des accès.",
-        "en": "Configure and validate filtering and access-control policies."
+        "fr": "Auditer Ubuntu, Docker et Kubernetes avec les profils CIS ; analyser les images et les SBOM avec Trivy.",
+        "en": "Audit Ubuntu, Docker and Kubernetes against CIS profiles; scan images and SBOMs with Trivy."
+      },
+      {
+        "fr": "Appliquer le moindre privilège, la segmentation par NetworkPolicy, les règles d’admission, la protection des secrets et les contrôles d’attestations d’images.",
+        "en": "Apply least privilege, NetworkPolicy segmentation, admission controls, secret protection and image-attestation checks."
+      },
+      {
+        "fr": "Tester la détection Falco/Wazuh, les exercices de confinement, la restauration isolée de PostgreSQL et la disponibilité applicative.",
+        "en": "Test Falco/Wazuh detection, containment exercises, isolated PostgreSQL recovery and application availability."
       }
     ],
     "results": {
-      "fr": "Architecture conçue et machines fonctionnelles selon l'état d'avancement communiqué ; validation finale et résultats mesurés en attente.",
-      "en": "Architecture designed and machines operational according to the reported progress; final validation and measured outcomes pending."
+      "fr": "Audit Kubernetes complet (181 contrôles) : 16 → 10 échecs ; audit ciblé comparable (147 contrôles) : 10 → 5 échecs. Trivy : 9 → 4 CVE critiques distinctes (−55,6 %). Blocage préventif : 5/6 conditions simulées (83,3 %). Disponibilité observée : 131/131 contrôles ont retrouvé les 25 plats et 8 tables attendus. Deux exercices de confinement : 8,38 s et 8,31 s.",
+      "en": "Full Kubernetes audit (181 checks): 16 → 10 failures; comparable targeted audit (147 checks): 10 → 5 failures. Trivy: 9 → 4 distinct critical CVEs (−55.6%). Preventive blocking: 5/6 simulated conditions (83.3%). Observed availability: all 131 checks returned the expected 25 menu items and 8 tables. Two containment exercises: 8.38 s and 8.31 s."
     },
     "limitations": [
       {
-        "fr": "Projet en cours : la recette et les preuves de sécurité définitives restent à établir.",
-        "en": "Work in progress: final acceptance and security evidence remain to be established."
+        "fr": "La conformité CIS globale à 85 % n’est pas démontrée ; les périmètres complet et ciblé sont distincts.",
+        "en": "Overall 85% CIS compliance was not demonstrated; the full and targeted audit scopes differ."
+      },
+      {
+        "fr": "La collecte Wazuh doit être fiabilisée : aucun événement retrouvé lors du premier lot de cinq, contre cinq sur cinq au second.",
+        "en": "Wazuh collection needs improvement: zero of five events found in the first batch versus five of five in the second."
+      },
+      {
+        "fr": "La variante corrigée de PostgreSQL a été validée en isolation, mais n’a pas remplacé l’image en service. Les risques résiduels et la haute disponibilité restent à traiter.",
+        "en": "The corrected PostgreSQL variant was validated in isolation but has not replaced the running image. Residual risks and high availability remain open."
       }
     ],
     "screenshots": [],

@@ -55,7 +55,7 @@ export interface Project {
   results: Localized
   screenshots: { src: string; alt: Localized }[]
   github: string | null
-  status: 'draft' | 'listed' | 'documented'
+  status: 'draft' | 'listed' | 'documented' | 'reported'
   repositoryVisibility?: 'public' | 'confidential'
   evidence?: Localized
   role?: Localized
