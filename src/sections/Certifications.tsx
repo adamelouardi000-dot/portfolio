@@ -88,11 +88,12 @@ export function Certifications({ locale }: { locale: Locale }) {
               const logo = publicAssetUrl(certification.logo)
               const evidence = publicAssetUrl(certification.evidenceUrl)
               const isBadge = certification.kind === 'badge'
+              const hasBadgeArt = isBadge || Boolean(logo && certification.edition)
               return (
                 <Reveal key={certification.id} className="profile-cert-card" delay={(index % 3) * 0.05}>
                   <span className="evidence-label profile-cert-status">{isBadge ? text.badgeStatus : text.certificationStatus}</span>
-                  <div className={isBadge ? 'profile-cert-badge-art' : 'profile-cert-logo'}>
-                    {logo ? <img src={logo} alt={isBadge ? `${text.badgeAlt} ${certification.name}` : certification.issuer} loading="lazy" width={isBadge ? 560 : 48} height={isBadge ? 280 : 48} /> : <Award size={27} aria-hidden="true" />}
+                  <div className={hasBadgeArt ? 'profile-cert-badge-art' : 'profile-cert-logo'}>
+                    {logo ? <img src={logo} alt={hasBadgeArt ? `${text.badgeAlt} ${certification.name}` : certification.issuer} loading="lazy" width={hasBadgeArt ? 560 : 48} height={hasBadgeArt ? 280 : 48} /> : <Award size={27} aria-hidden="true" />}
                   </div>
                   <p className="profile-cert-issuer">{certification.issuer}</p>
                   <h3>{certification.name}</h3>

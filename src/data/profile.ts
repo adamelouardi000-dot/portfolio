@@ -205,25 +205,50 @@ export const timeline: TimelineItem[] = [
   },
 ]
 
-/** Les badges fournis sont distingués des certifications avec date et vérification. */
+/** Titres vérifiés dans le compte Coursera, ou document nominatif fourni. */
 export const certifications: Certification[] = [
   {
     id: 'oci-architect-associate-2026',
-    name: 'Oracle Cloud Infrastructure Architect — Associate',
-    issuer: 'Oracle',
-    kind: 'badge',
+    name: 'Oracle Cloud Infrastructure Certified Architect Associate',
+    issuer: 'Oracle University',
+    kind: 'certification',
     edition: '2026',
+    date: '2026-09-03',
     logo: '/assets/oracle-oci-architect-associate-2026.jpg',
-    evidenceUrl: '/assets/oracle-oci-architect-associate-2026.jpg',
+    evidenceUrl: '/assets/oracle-architect-associate-certificate.png',
     note: {
-      fr: 'Badge fourni. L’année 2026 désigne l’édition affichée ; la date d’obtention et le lien de vérification restent à ajouter.',
-      en: 'Supplied badge. The year 2026 identifies the displayed edition; the date earned and verification link still need to be added.',
+      fr: 'Certificat nominatif fourni, daté du 3 septembre 2026. Lien de vérification auprès de l’organisme non fourni.',
+      en: 'Named certificate supplied, dated September 3, 2026. Issuer verification link not provided.',
     },
+  },
+  {
+    id: 'risk-management-cyber-security', name: 'Risk Management for Cyber Security Managers',
+    issuer: 'Packt · Coursera', kind: 'certification', date: '2026-12',
+    verificationUrl: 'https://www.coursera.org/account/accomplishments/verify/DRS0F6CGGZSU',
+    note: { fr: 'Certificat de cours : gestion des risques cyber, gouvernance et évaluation des risques.', en: 'Course certificate: cyber risk management, governance and risk assessment.' },
+  },
+  {
+    id: 'unix-workbench', name: 'The Unix Workbench',
+    issuer: 'Johns Hopkins University · Coursera', kind: 'certification', date: '2024-12',
+    verificationUrl: 'https://www.coursera.org/account/accomplishments/verify/989NFLGDPWN1',
+    note: { fr: 'Certificat de cours : environnement Unix, shell et automatisation, en lien avec Linux et DevSecOps.', en: 'Course certificate: Unix environment, shell and automation, relevant to Linux and DevSecOps.' },
+  },
+  {
+    id: 'python-data-ai-ibm', name: 'Python for Data Science & AI: Hands-On Development',
+    issuer: 'IBM · Coursera', kind: 'certification', date: '2026-04',
+    verificationUrl: 'https://www.coursera.org/account/accomplishments/verify/KOTB1SRNZTME',
+    note: { fr: 'Certificat de cours : Python, manipulation de données et IA, en lien avec CyberSentinel-AI.', en: 'Course certificate: Python, data handling and AI, relevant to CyberSentinel-AI.' },
+  },
+  {
+    id: 'agile-project-management-google', name: 'Agile Project Management',
+    issuer: 'Google · Coursera', kind: 'certification', date: '2026-04',
+    verificationUrl: 'https://www.coursera.org/account/accomplishments/verify/UYLJ8YXM7DIU',
+    note: { fr: 'Certificat de cours : méthodes agiles, planification et collaboration dans les projets techniques.', en: 'Course certificate: agile methods, planning and collaboration in technical projects.' },
   },
 ]
 
-/** Le CV regroupe formations et certifications : aucun titre obtenu n’est présumé. */
+/** Formations déclarées, avec un justificatif à compléter. */
 export const trainings: Training[] = [
+  { id: 'kasbah-crisis-training', name: 'Kasbah de Crise — Gestion de crise cyber', issuer: 'EMSI · CyberSup Paris', note: { fr: 'Exercice de gestion de crise cyber. Attestation déclarée par son titulaire ; document original et date de délivrance à ajouter.', en: 'Cyber crisis management exercise. Credential reported by its holder; original document and issue date to be added.' } },
   { id: 'oci-security', name: 'Oracle Cloud Infrastructure (OCI) Security', issuer: 'Oracle', note: { fr: 'Mention au CV. Intitulé exact du parcours, date et justificatif à ajouter.', en: 'Listed in the CV. Exact course title, date and supporting credential to be added.' } },
-  { id: 'unix-workbench', name: 'The Unix Workbench', issuer: 'Johns Hopkins University', note: { fr: 'Mention au CV. Date, statut de validation et justificatif à ajouter.', en: 'Listed in the CV. Date, completion status and supporting credential to be added.' } },
 ]
