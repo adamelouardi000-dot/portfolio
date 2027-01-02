@@ -174,56 +174,118 @@ export const projects: Project[] = [
     "id": "ethical-hacking-project-10",
     "category": "lab",
     "kind": "academic",
-    "status": "reported",
+    "status": "documented",
+    "repositoryVisibility": "public",
     "title": {
-      "fr": "Advanced Cloud Penetration Testing — Projet 10",
-      "en": "Advanced Cloud Penetration Testing — Project 10"
+      "fr": "Cloud-Pentest — Audit IAM, S3 et EC2",
+      "en": "Cloud-Pentest — IAM, S3 and EC2 security audit"
     },
     "summary": {
-      "fr": "Projet individuel terminé du module Ethical Hacking and Pentesting, consacré à l’évaluation de la sécurité d’environnements Cloud et des contrôles d’accès.",
-      "en": "Completed individual project for the Ethical Hacking and Pentesting module, focused on cloud security assessment and access controls."
+      "fr": "Audit de sécurité cloud simulé sous LocalStack : contrôle des privilèges IAM, protection S3, restauration et persistance des données, durcissement EC2.",
+      "en": "Simulated cloud security audit with LocalStack: IAM privilege validation, S3 protection, data recovery and persistence, EC2 hardening."
     },
     "period": {
       "fr": "2026–2027 · 5e année · EMSI Rabat",
       "en": "2026–2027 · Fifth year · EMSI Rabat"
     },
     "role": {
-      "fr": "Réalisation technique individuelle par Adam ELOUARDI.",
-      "en": "Individual technical implementation by Adam ELOUARDI."
+      "fr": "Projet en binôme : Adam ELOUARDI et Zakaria BOUKHRIS, encadré par la Pr Zineb MACHROUH.",
+      "en": "Team project by Adam ELOUARDI and Zakaria BOUKHRIS, supervised by Prof. Zineb MACHROUH."
     },
     "evidence": {
-      "fr": "Projet terminé selon son auteur ; captures, rapport et résultats techniques détaillés à ajouter.",
-      "en": "Project completed as reported by its author; screenshots, report and detailed technical results to follow."
+      "fr": "Rapport final de 25 pages et soutenance de 16 diapositives ; captures et matrice d’audit du laboratoire.",
+      "en": "25-page final report and 16-slide presentation; lab screenshots and audit matrix."
     },
     "objectives": [
       {
-        "fr": "Étudier les risques Cloud liés aux identités, aux permissions et aux erreurs de configuration.",
-        "en": "Study cloud security risks related to identities, permissions and misconfigurations."
+        "fr": "Vérifier le moindre privilège en confrontant les permissions prévues aux réponses réelles de LocalStack.",
+        "en": "Validate least privilege by comparing expected permissions with actual LocalStack responses."
       },
       {
-        "fr": "Évaluer les contrôles de sécurité dans un cadre autorisé et documenter les pistes de remédiation.",
-        "en": "Assess security controls in an authorized environment and document remediation opportunities."
+        "fr": "Contrôler la confidentialité, la récupération et la configuration réseau du laboratoire.",
+        "en": "Assess confidentiality, recovery and network configuration in the lab."
       }
     ],
     "technologies": [
-      "AWS",
-      "Cloud Security",
+      "Python",
+      "AWS CLI",
+      "Docker",
+      "LocalStack",
       "IAM",
-      "Penetration Testing",
-      "Security Assessment"
+      "S3",
+      "EC2",
+      "PowerShell",
+      "SHA-256"
     ],
     "methodology": [
       {
-        "fr": "Cadrage du périmètre d’audit Cloud, analyse des contrôles d’accès et des mauvaises configurations. Les outils précis et le protocole final seront détaillés avec les preuves.",
-        "en": "Cloud assessment scoping, access-control and misconfiguration analysis. The exact tools and final protocol will be documented with the supporting evidence."
+        "fr": "Définir trois identités IAM (Admin, Developer, Auditor) et trois préfixes S3 ; vérifier les politiques hors ligne.",
+        "en": "Define three IAM identities (Admin, Developer, Auditor) and three S3 prefixes; inspect policies offline."
+      },
+      {
+        "fr": "Contrôler le blocage public, le chiffrement déclaré AES256 et le versioning ; restaurer un document fictif.",
+        "en": "Check public access blocking, declared AES256 encryption and versioning; restore a fictional document."
+      },
+      {
+        "fr": "Activer Enforce IAM, tester 27 opérations sur les objets et comparer les résultats attendus et observés ; retirer une règle de sortie générale d’un groupe EC2 isolé.",
+        "en": "Enable Enforce IAM, test 27 object operations and compare expected and observed results; remove a broad outbound rule from an isolated EC2 group."
       }
     ],
     "results": {
-      "fr": "Projet terminé individuellement. Les résultats chiffrés, captures et preuves de validation seront ajoutés à partir des livrables originaux ; aucun score n’est revendiqué à ce stade.",
-      "en": "Individually completed project. Numerical results, screenshots and validation evidence will be added from the original deliverables; no performance scores are claimed yet."
+      "fr": "27/27 décisions IAM conformes (11 autorisations, 16 refus attendus) ; 4/4 protections S3 actives ; restauration de 1 500 MAD fictifs en V3 ; 6 versions S3 et 3 politiques conservées après reconstruction et second redémarrage ; règles du groupe EC2 dédié : 0 entrée et 0 sortie.",
+      "en": "27/27 matching IAM decisions (11 allows, 16 expected denies); 4/4 S3 public access protections enabled; restoration of fictional MAD 1,500 in V3; 6 S3 versions and 3 policies retained after reconstruction and second restart; dedicated EC2 group: zero inbound and outbound rules."
     },
-    "screenshots": [],
-    "github": null
+    "limitations": [
+      {
+        "fr": "Émulation locale uniquement, aucune validation AWS en production. Persistance vérifiée sur le même conteneur après reconstruction, pas après disparition du volume. Configuration EC2 vérifiée sans mesure du trafic.",
+        "en": "Local emulation only, no production AWS validation. Persistence verified on the same container after reconstruction, not after volume loss. EC2 configuration checked without measuring traffic."
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "https://raw.githubusercontent.com/adamelouardi000-dot/Cloud-Pentest/main/iam-matrix.png",
+        "alt": {
+          "fr": "Matrice réelle des 27 décisions IAM",
+          "en": "Actual matrix of 27 IAM decisions"
+        }
+      },
+      {
+        "src": "https://raw.githubusercontent.com/adamelouardi000-dot/Cloud-Pentest/main/app-inspector.png",
+        "alt": {
+          "fr": "App Inspector : neuf lectures, cinq refus attendus",
+          "en": "App Inspector: nine reads, five expected denials"
+        }
+      },
+      {
+        "src": "https://raw.githubusercontent.com/adamelouardi000-dot/Cloud-Pentest/main/s3-versioning.png",
+        "alt": {
+          "fr": "Restauration de la version initiale",
+          "en": "Restoration of the initial version"
+        }
+      },
+      {
+        "src": "https://raw.githubusercontent.com/adamelouardi000-dot/Cloud-Pentest/main/persistence.png",
+        "alt": {
+          "fr": "Contrôle de persistance avant et après redémarrage",
+          "en": "Persistence check before and after restart"
+        }
+      },
+      {
+        "src": "https://raw.githubusercontent.com/adamelouardi000-dot/Cloud-Pentest/main/ec2-hardening.png",
+        "alt": {
+          "fr": "Durcissement du groupe de sécurité EC2",
+          "en": "EC2 security group hardening"
+        }
+      },
+      {
+        "src": "https://raw.githubusercontent.com/adamelouardi000-dot/Cloud-Pentest/main/s3-public-access.png",
+        "alt": {
+          "fr": "Quatre protections d’accès public S3",
+          "en": "Four S3 public access protections"
+        }
+      }
+    ],
+    "github": "https://github.com/adamelouardi000-dot/Cloud-Pentest"
   },
   {
     "id": "pfa-cloud-security",
